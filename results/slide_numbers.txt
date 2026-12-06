@@ -1,0 +1,61 @@
+Screening subset n = 489   outcome = afternoon temperature (pm_T)
+
+=== SLIDE 6: OLS baseline ===
+R2 = 0.667 | adj R2 = 0.663 | AIC = 923.6
+   CONSTANT    91.9234
+   Can_P      -0.0340
+   Grass_P    -0.0188
+   Soil_P     -0.0035
+   Water_P    -0.0431
+   Build_P     0.0146
+   Road_P      0.0099
+Residual Moran's I = 0.413  (permutation p = 0.0010)
+LM-lag = 314.7 (p=0.0000) | LM-error = 262.6 (p=0.0000)
+Robust LM-lag = 78.3 (p=0.0000) | Robust LM-error = 26.2 (p=0.0000)
+VIFs: Can_P=2.5, Grass_P=2.3, Soil_P=1.1, Water_P=1.2, Build_P=3.0, Road_P=2.0
+
+=== SLIDE 6: spatial alternatives ===
+OLS            AIC 923.6   residual Moran's I 0.413
+Spatial lag    AIC 595.7   pseudo-R2 0.851   rho = 0.744   residual Moran's I 0.085 (p=0.002)
+Spatial error  AIC 614.3   pseudo-R2 0.634   lambda = 0.885   residual Moran's I 0.037 (p=0.066)
+   Lower AIC = better. Use whichever model has the lower AIC and the smaller residual Moran's I.
+   Canopy coefficient: OLS -0.0340 | lag -0.0090 | error -0.0137 (deg F per +1 pt canopy share, holding other classes)
+
+=== SLIDE 6: validation ===
+ block  n_test  n_train  rmse    r2  rmse_mean_baseline
+     0      86      391 0.806 0.413               1.052
+     1     130      346 0.825 0.733               1.597
+     2     107      352 0.707 0.709               1.312
+     3      47      430 0.591 0.639               0.983
+     4     119      344 0.751 0.339               0.923
+Spatial-block CV (3,000 ft buffer):  mean RMSE = 0.736 F | mean R2 = 0.567 | mean-only baseline RMSE = 1.173
+Random 5-fold CV (for contrast):     mean RMSE = 0.625 F | mean R2 = 0.655
+
+=== SLIDE 9: do the criteria count one pattern twice? ===
+Spearman correlation between criteria:
+                     heat  low_canopy  impervious  canopy_loss_2019_24
+heat                 1.00        0.70        0.80                 0.02
+low_canopy           0.70        1.00        0.82                -0.05
+impervious           0.80        0.82        1.00                -0.01
+canopy_loss_2019_24  0.02       -0.05       -0.01                 1.00
+PCA explained variance: PC1=64%, PC2=25%, PC3=7%, PC4=4%
+PC1 loadings: heat=+0.57, low_canopy=+0.57, impervious=+0.59, canopy_loss_2019_24=+0.03
+
+=== SLIDE 9 + 12: sensitivity and stable core ===
+54 settings tested (6 heat measures x hot cut-off 70/75/80 x low-canopy cut-off 20/25/30)
+Expand count range across settings: 52 to 115 | Protect range: 2 to 34
+Hexes Expand in ALL 54 settings: 24
+Hexes Expand in all 9 afternoon-temperature settings: 53
+Hexes Expand in at least 90% of settings: 32
+Expand by heat measure at 75/25: pm_T=72, pm_HI=67, am_T=87, am_HI=84, ev_T=76, ev_HI=79
+
+Weight sensitivity (composite of 4 criteria, 2,000 random weight sets, top 10% = 49 hexes):
+Median Jaccard overlap with equal-weight top 10%: 0.63 (5th-95th pct 0.10-0.85)
+Hexes in top 10% under >=90% of weight sets: 7 | under >=50%: 43
+Dropping impervious (weights 0.25/0.25/0/0.5) keeps 43% of the equal-weight top 10%
+
+=== FILL-IN CHEAT SHEET ===
+Slide 6  coefficients/AIC/Moran: see OLS and spatial-model lines above (lag AIC 595.7, error AIC 614.3, OLS AIC 923.6)
+Slide 6  validation: block-CV RMSE 0.74 F, R2 0.57
+Slide 9  correlation/PCA: PC1 = 64% of variance; heat vs impervious rho = 0.80; low canopy vs impervious rho = 0.82
+Slide 9/12  stable core: 24 hexes Expand in all 54 settings; 53 under every afternoon-temperature cutoff; 32 in >=90% of settings
