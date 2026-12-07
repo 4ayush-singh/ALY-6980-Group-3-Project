@@ -1,5 +1,0 @@
-,heat,low_canopy,impervious,canopy_loss_2019_24
-heat,1.0,0.698,0.804,0.016
-low_canopy,0.698,1.0,0.816,-0.052
-impervious,0.804,0.816,1.0,-0.014
-canopy_loss_2019_24,0.016,-0.052,-0.014,1.0
