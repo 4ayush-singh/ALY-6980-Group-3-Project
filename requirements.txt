@@ -5,10 +5,10 @@ streamlit-folium>=0.23
 plotly>=5.24
 pandas
 numpy
-scipy
-matplotlib
 libpysal
 esda
 spreg
 scikit-learn
 statsmodels
+scipy
+matplotlib
