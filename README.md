@@ -1,5 +1,5 @@
 # Boston Canopy Screening Tool execution steps
-1. git clone https://github.com/your-username/your-repository.git
+1. git clone https://github.com/4ayush-singh/ALY-6980-Group-3-Project.git
 2. cd your-repository
 3. python -m venv .venv
 4. .venv\Scripts\activate.bat (Windows)
